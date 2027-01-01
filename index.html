@@ -1,52 +1,409 @@
-<!doctype html>
-<html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#080b1b"><title>MLBB Match Simulator V2</title>
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MLBB Match Simulator V3</title>
 <style>
-:root{--bg:#080b1b;--p:#111a35;--p2:#0b1229;--line:#293b62;--cyan:#39e8e2;--pink:#ff4b83;--gold:#ffd35a;--muted:#9aa9ca;--txt:#f3f6ff}*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% -20%,#203365 0,#080b1b 58%);color:var(--txt);font:14px/1.45 system-ui,Arial,sans-serif}.wrap{max-width:1250px;margin:auto;padding:14px}.top{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:12px}.logo{font-weight:1000;letter-spacing:1px;font-size:20px}.logo span{color:var(--cyan)}.muted,.small{color:var(--muted)}.small{font-size:11px}.live{color:#ff638e;font-weight:900;font-size:11px}.live:before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:#ff4b83;margin-right:7px;box-shadow:0 0 12px #ff4b83}.panel{background:linear-gradient(145deg,#152143ed,#0b1228f5);border:1px solid var(--line);border-radius:14px;padding:14px;margin-bottom:12px;box-shadow:0 12px 35px #0005}.herohead{display:grid;grid-template-columns:1fr auto 1fr;text-align:center;align-items:center;gap:8px}.team{font-size:clamp(18px,4vw,29px);font-weight:1000}.crest{width:42px;height:42px;border-radius:13px;display:grid;place-items:center;margin:0 auto 5px;background:linear-gradient(135deg,#c59b36,#fff0a0);color:#111b35;font-size:22px}.crest.b{background:linear-gradient(135deg,#0879bd,#8be3ff)}.vs{font-size:20px;color:var(--gold);font-weight:1000}.scorebar{display:grid;grid-template-columns:1fr auto 1fr;text-align:center;align-items:center;background:#080e21;border:1px solid #34466b;border-radius:12px;padding:13px;margin-top:12px}.score{font-size:48px;line-height:1;font-weight:1000}.a{color:var(--cyan)}.b{color:var(--pink)}.clock{font-size:38px;color:var(--gold);font-weight:1000;font-variant-numeric:tabular-nums}.sub{font-size:12px;color:var(--muted)}.obj{display:flex;justify-content:space-between;margin-top:10px;font-weight:800}.nav{display:flex;gap:7px;overflow:auto;padding:3px 0 10px}.nav button{white-space:nowrap}button{background:#192849;color:var(--txt);border:1px solid #3b507a;border-radius:9px;padding:9px 12px;font-weight:750;cursor:pointer}button:hover{filter:brightness(1.2)}button.primary{background:linear-gradient(120deg,#0aa9aa,#2875cb);border:0}button.active{background:var(--cyan);color:#07101c;border-color:var(--cyan)}button.danger{background:#482039;border-color:#8a3a5d}.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.field{display:flex;flex-direction:column;gap:5px;color:var(--muted);font-size:12px}.field input,.field select{width:100%;min-width:0;background:#080f24;color:white;border:1px solid #34466e;border-radius:8px;padding:9px}.hidden{display:none!important}.tabpane{display:none}.tabpane.show{display:block}.cols{display:grid;grid-template-columns:1.1fr .9fr;gap:12px}.title{font-weight:950;margin-bottom:10px}.map{max-width:650px;margin:10px auto;aspect-ratio:1;background:linear-gradient(135deg,#102d3b,#11162e 52%,#32172e);border:1px solid #34466e;border-radius:10px;overflow:hidden}.map svg{width:100%;height:100%}.controls{display:flex;justify-content:center;gap:7px;flex-wrap:wrap;margin-top:10px}.table{width:100%;border-collapse:collapse;font-size:12px}.table th,.table td{padding:8px 5px;border-bottom:1px solid #293858;text-align:right}.table th:first-child,.table td:first-child{text-align:left}.table th{color:var(--muted)}.heroGrid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:7px}.hero{padding:8px 5px;text-align:center;background:#0a1229;border:1px solid #2c3c60;border-radius:9px;cursor:pointer}.hero strong{display:block;font-size:12px}.hero small{font-size:10px;color:var(--muted)}.hero.banned{opacity:.3;filter:grayscale(1);pointer-events:none}.hero.picked{border-color:var(--gold);box-shadow:0 0 12px #ffd35a44}.player{background:#0a1229;border:1px solid #293b60;border-radius:10px;padding:9px;margin:7px 0}.player input{background:#111c39;border:1px solid #33466b;color:white;padding:6px;border-radius:6px;width:100%}.numbers{display:grid;grid-template-columns:repeat(4,1fr);gap:5px;margin-top:6px}.history{display:grid;gap:6px}.hist{display:flex;justify-content:space-between;background:#0a1229;border-radius:8px;padding:9px}.badge{font-size:10px;color:var(--gold)}.winner{color:var(--gold);font-weight:900}.footer{text-align:center;color:#7786a8;font-size:11px;padding:10px}.toast{position:fixed;bottom:14px;left:50%;transform:translateX(-50%);background:#17294b;border:1px solid #48618f;border-radius:10px;padding:10px 15px;display:none;z-index:5}
-@media(max-width:720px){.cols{grid-template-columns:1fr}.heroGrid{grid-template-columns:repeat(3,minmax(0,1fr))}.wrap{padding:9px}.panel{padding:11px}.score{font-size:39px}.clock{font-size:31px}}@media(min-width:900px){.grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
-</style></head><body><main class="wrap">
-<header class="top"><div><div class="logo">⚡ MLBB <span>MATCH SIMULATOR</span></div><div class="small">V2.0 • Esports Control Center</div></div><div class="live">SIMULATION LIVE</div></header>
-<section class="panel"><div class="herohead"><div><div class="crest">♛</div><div class="team" id="headA">TEAM ALPHA</div><div class="sub" id="coachAView">COACH</div></div><div class="vs">VS</div><div><div class="crest b">ϟ</div><div class="team" id="headB">TEAM OMEGA</div><div class="sub" id="coachBView">COACH</div></div></div>
-<div class="scorebar"><div><div class="score a" id="scoreA">0</div><b id="shortA">ALPHA</b></div><div><div class="clock" id="clock">00:00</div><div class="sub" id="gameLabel">GAME 1 · BO5</div></div><div><div class="score b" id="scoreB">0</div><b id="shortB">OMEGA</b></div></div>
-<div class="obj"><span class="a" id="objA">Turtle 0 · Lord 0</span><span class="b" id="objB">Turtle 0 · Lord 0</span></div>
-<div class="map"><svg viewBox="0 0 600 600"><defs><linearGradient id="river"><stop stop-color="#39e8e2" stop-opacity=".32"/><stop offset="1" stop-color="#ff4b83" stop-opacity=".28"/></linearGradient></defs><path d="M0 0L85 0L600 515V600H515L0 85Z" fill="url(#river)"/><path d="M55 55H545V545H55Z M55 545L545 55" fill="none" stroke="#a88b3a" stroke-width="5"/><path d="M55 300H545M300 55V545" stroke="#263d61" stroke-dasharray="7 12" stroke-width="3"/><circle cx="55" cy="545" r="30" fill="#39e8e233" stroke="#39e8e2" stroke-width="4"/><circle cx="545" cy="55" r="30" fill="#ff4b8333" stroke="#ff4b83" stroke-width="4"/><g id="tokens"></g></svg></div><div class="sub" style="text-align:center">Peta skematis interaktif • posisi unit simulasi</div>
-<div class="controls"><button class="primary" id="start">▶ Mulai otomatis</button><button id="pause">Ⅱ Jeda</button><button id="minute">+ 1 menit</button><button id="resetClock">Reset timer</button><button id="next">Game berikutnya →</button></div></section>
-<nav class="nav"><button class="active" data-tab="dashboard">Dashboard</button><button data-tab="draft">Draft Pick / Ban</button><button data-tab="players">Pemain & Statistik</button><button data-tab="settings">Pengaturan</button><button data-tab="history">Riwayat</button></nav>
-<section id="dashboard" class="tabpane show"><div class="cols"><div class="panel"><div class="title">KONTROL PERTANDINGAN</div><div class="grid"><button onclick="inc('a','kill')">+ Kill kiri</button><button onclick="inc('b','kill')">+ Kill kanan</button><button onclick="inc('a','turtle')">+ Turtle kiri</button><button onclick="inc('b','turtle')">+ Turtle kanan</button><button onclick="inc('a','lord')">+ Lord kiri</button><button onclick="inc('b','lord')">+ Lord kanan</button></div><div class="controls"><button onclick="setWinner('a')">Menangkan kiri</button><button onclick="setWinner('b')">Menangkan kanan</button><button class="danger" onclick="resetCurrent()">Reset game</button></div></div><div class="panel"><div class="title">GOLD & OBJECTIVE</div><table class="table"><thead><tr><th>Tim</th><th>Gold</th><th>Kill</th><th>Turtle</th><th>Lord</th></tr></thead><tbody id="teamTable"></tbody></table><div class="sub" style="margin-top:10px">Gold berubah otomatis saat simulasi berjalan. Kontrol objektif tetap dapat diedit manual.</div></div></div></section>
-<section id="draft" class="tabpane"><div class="panel"><div class="title">DRAFT PICK & BAN</div><div class="grid"><label class="field">Tim kiri<select id="draftSide"><option value="a">Tim kiri</option><option value="b">Tim kanan</option></select></label><label class="field">Aksi<select id="draftAction"><option value="ban">Ban hero</option><option value="pick">Pick hero</option></select></label></div><div class="sub" style="margin:10px 0">Pilih sisi dan aksi, lalu ketuk hero. Daftar ini contoh roster populer, bukan data patch live.</div><div class="heroGrid" id="heroGrid"></div><div class="cols" style="margin-top:12px"><div><b class="a">BAN TIM KIRI</b><div id="banA" class="row"></div><b class="a">PICK TIM KIRI</b><div id="pickA" class="row"></div></div><div><b class="b">BAN TIM KANAN</b><div id="banB" class="row"></div><b class="b">PICK TIM KANAN</b><div id="pickB" class="row"></div></div></div><div class="controls"><button onclick="clearDraft()">Reset draft</button></div></div></section>
-<section id="players" class="tabpane"><div class="cols"><div class="panel"><div class="title">ROSTER & KDA</div><div class="sub">Edit nama, role, K/D/A dan gold pemain. KDA dihitung otomatis.</div><div id="roster"></div><div class="controls"><button onclick="addPlayer()">+ Tambah pemain</button><button onclick="resetRoster()">Reset roster</button></div></div><div class="panel"><div class="title">MVP MATCH</div><div id="mvp" class="winner">Belum tersedia</div><div class="sub">Skor MVP sederhana berdasarkan kill, assist, death rendah dan gold. Ini hanya estimasi simulator.</div><div class="title" style="margin-top:18px">RINGKASAN PEMAIN</div><table class="table"><thead><tr><th>Pemain</th><th>KDA</th><th>Gold</th><th>Skor</th></tr></thead><tbody id="playerTable"></tbody></table></div></div></section>
-<section id="settings" class="tabpane"><div class="panel"><div class="title">PENGATURAN MATCH</div><div class="grid"><label class="field">Nama tim kiri<input id="nameA" value="TEAM ALPHA"></label><label class="field">Nama tim kanan<input id="nameB" value="TEAM OMEGA"></label><label class="field">Coach kiri<input id="coachA" value="HEAD COACH A"></label><label class="field">Coach kanan<input id="coachB" value="HEAD COACH B"></label><label class="field">Format<select id="format"><option>BO3</option><option selected>BO5</option><option>BO7</option></select></label><label class="field">Kecepatan simulasi<select id="speed"><option value="1">Normal (1x)</option><option value="2">Cepat (2x)</option><option value="4">Sangat cepat (4x)</option></select></label></div><div class="controls"><button class="primary" onclick="applySettings()">Simpan pengaturan</button><button class="danger" onclick="newMatch()">Match baru</button></div><div class="sub" style="margin-top:10px">Data disimpan otomatis di browser perangkat ini (localStorage). Hapus data browser dapat menghapus simpanan lokal.</div></div></section>
-<section id="history" class="tabpane"><div class="panel"><div class="title">RIWAYAT PERTANDINGAN</div><div class="history" id="historyList"></div><div class="controls"><button onclick="exportData()">Export data JSON</button><button class="danger" onclick="clearHistory()">Hapus riwayat</button></div></div></section>
-<div class="footer">Fan-made simulator, bukan produk resmi Moonton / MPL. Hero dan data dapat berubah sesuai versi game.</div></main><div id="toast" class="toast"></div>
+*{box-sizing:border-box}
+body{margin:0;background:#08111f;color:#edf4ff;font-family:Arial,sans-serif}
+header{padding:17px;background:#101e33;border-bottom:1px solid #30445e;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px}
+h1{font-size:20px;margin:0}
+main{max-width:1300px;margin:auto;padding:14px;display:grid;grid-template-columns:1.7fr 1fr;gap:14px}
+.panel{background:#122139;border:1px solid #30445e;border-radius:14px;padding:13px;margin-bottom:13px}
+.score{display:flex;justify-content:space-between;align-items:center;text-align:center}
+.blue{color:#54baff}.red{color:#ff687e}.gold{color:#ffd36c}
+.score strong{font-size:30px}
+.clock{font-size:24px;font-weight:bold;color:#ffd36c}
+.map{width:100%;display:block;border-radius:12px;background:#183b32;border:1px solid #46634e}
+button,input{background:#203653;color:white;border:1px solid #496484;border-radius:8px;padding:10px;margin:3px;cursor:pointer}
+button.primary{background:#176aa8}
+button.danger{background:#783247}
+.controls{display:flex;flex-wrap:wrap;gap:5px;margin-top:10px}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.stat{background:#091525;border:1px solid #2c405a;border-radius:9px;padding:10px}
+.stat b{display:block;font-size:17px;margin-top:5px}
+.row{display:flex;justify-content:space-between;padding:10px 0;border-bottom:1px solid #30445e}
+.row:last-child{border:0}
+.bar{height:7px;background:#34445b;border-radius:10px;overflow:hidden;margin-top:5px}
+.bar span{display:block;height:100%;background:#ffd36c}
+.heroGrid{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.hero{padding:8px;background:#091525;border-radius:8px;font-size:12px}
+.log{font-size:12px;line-height:1.8;color:#bdcce0;max-height:180px;overflow:auto}
+small{color:#9db0ca}
+@media(max-width:800px){main{grid-template-columns:1fr;padding:8px}}
+</style>
+</head>
+<body>
+<header>
+ <div><h1>⚔️ MLBB MATCH SIMULATOR <span class="blue">V3</span></h1><small>Advanced Land of Dawn Simulation</small></div>
+ <div class="clock" id="clock">00:00</div>
+</header>
+
+<main>
+<section>
+ <div class="panel">
+  <div class="score">
+   <div><b class="blue" id="blueName">TEAM BLUE</b><br><strong id="bk">0</strong></div>
+   <div><small>GAME 1 • SIMULATOR</small><br><b id="phase">EARLY GAME</b></div>
+   <div><b class="red" id="redName">TEAM RED</b><br><strong id="rk">0</strong></div>
+  </div>
+ </div>
+
+ <div class="panel">
+  <svg class="map" id="map" viewBox="0 0 900 700">
+   <defs>
+    <pattern id="grass" width="35" height="35" patternUnits="userSpaceOnUse">
+     <circle cx="8" cy="8" r="2" fill="#477c56"/>
+     <circle cx="26" cy="25" r="2" fill="#477c56"/>
+    </pattern>
+   </defs>
+   <rect width="900" height="700" fill="#194333"/>
+   <rect width="900" height="700" fill="url(#grass)"/>
+
+   <!-- Jalur utama -->
+   <path d="M100 600 L450 350 L800 100 M100 100 L450 350 L800 600 M450 40 L450 660"
+    stroke="#b5b8a0" stroke-width="35" opacity=".17" fill="none"/>
+   <path d="M100 600 L450 350 L800 100 M100 100 L450 350 L800 600 M450 40 L450 660"
+    stroke="#d6d8c2" stroke-width="18" opacity=".35" fill="none"/>
+
+   <!-- Sungai -->
+   <path d="M170 350 Q320 270 450 350 T730 350"
+    stroke="#248dc2" stroke-width="42" fill="none" opacity=".7"/>
+
+   <!-- Area jungle -->
+   <g fill="#246344" stroke="#4b9463" stroke-width="3">
+    <ellipse cx="270" cy="205" rx="100" ry="70"/>
+    <ellipse cx="630" cy="205" rx="100" ry="70"/>
+    <ellipse cx="270" cy="495" rx="100" ry="70"/>
+    <ellipse cx="630" cy="495" rx="100" ry="70"/>
+   </g>
+   <g fill="#c1e9c8" font-size="15" text-anchor="middle">
+    <text x="270" y="210">JUNGLE</text>
+    <text x="630" y="210">JUNGLE</text>
+    <text x="270" y="500">JUNGLE</text>
+    <text x="630" y="500">JUNGLE</text>
+   </g>
+
+   <!-- Base -->
+   <rect x="25" y="545" width="105" height="105" rx="18" fill="#155c99" stroke="#65c4ff" stroke-width="4"/>
+   <text x="77" y="600" fill="white" font-size="15" text-anchor="middle">BLUE BASE</text>
+   <rect x="770" y="50" width="105" height="105" rx="18" fill="#8b3047" stroke="#ff8294" stroke-width="4"/>
+   <text x="822" y="105" fill="white" font-size="15" text-anchor="middle">RED BASE</text>
+
+   <!-- Turret -->
+   <g id="turrets"></g>
+
+   <!-- Buff -->
+   <g id="buffMarkers">
+    <circle cx="245" cy="185" r="14" fill="#f05b49" stroke="white" stroke-width="2"/>
+    <circle cx="655" cy="515" r="14" fill="#46baff" stroke="white" stroke-width="2"/>
+    <circle cx="245" cy="515" r="14" fill="#f05b49" stroke="white" stroke-width="2"/>
+    <circle cx="655" cy="185" r="14" fill="#46baff" stroke="white" stroke-width="2"/>
+   </g>
+
+   <!-- Turtle dan Lord -->
+   <g id="turtle">
+    <circle cx="450" cy="305" r="21" fill="#e9c35d" stroke="white" stroke-width="3"/>
+    <text x="450" y="311" text-anchor="middle" fill="#30250b" font-weight="bold">T</text>
+    <text x="450" y="275" text-anchor="middle" fill="white">TURTLE</text>
+   </g>
+   <g id="lord" opacity="0">
+    <circle cx="450" cy="405" r="24" fill="#a68aff" stroke="white" stroke-width="3"/>
+    <text x="450" y="411" text-anchor="middle" fill="#21133f" font-weight="bold">L</text>
+    <text x="450" y="445" text-anchor="middle" fill="white">LORD</text>
+   </g>
+
+   <!-- Monster jungle -->
+   <g id="monsters">
+    <circle cx="310" cy="235" r="10" fill="#a8dc76"/>
+    <circle cx="590" cy="465" r="10" fill="#a8dc76"/>
+    <circle cx="310" cy="465" r="10" fill="#a8dc76"/>
+    <circle cx="590" cy="235" r="10" fill="#a8dc76"/>
+   </g>
+
+   <!-- Hero -->
+   <g id="heroes"></g>
+  </svg>
+  <div class="controls">
+   <button class="primary" id="start">▶ Mulai</button>
+   <button id="pause">Ⅱ Pause</button>
+   <button id="speed">Kecepatan 1x</button>
+   <button class="danger" id="reset">↻ Reset</button>
+  </div>
+ </div>
+
+ <div class="panel">
+  <h3>🏰 Kondisi Turret</h3>
+  <div class="stats" id="towerStats"></div>
+ </div>
+</section>
+
+<aside>
+ <div class="panel">
+  <h3>📊 Statistik Pertandingan</h3>
+  <div class="stats">
+   <div class="stat"><small>Durasi</small><b id="duration">00:00</b></div>
+   <div class="stat"><small>Total Kill</small><b id="kills">0 - 0</b></div>
+   <div class="stat"><small>Gold Blue</small><b id="gb">0</b></div>
+   <div class="stat"><small>Gold Red</small><b id="gr">0</b></div>
+  </div>
+ </div>
+
+ <div class="panel">
+  <h3>🎯 Objektif</h3>
+  <div class="row"><span>🐢 Turtle</span><b id="turtleStatus">02:00</b></div>
+  <div class="row"><span>👑 Lord</span><b id="lordStatus">08:00</b></div>
+  <div class="row"><span>🔴 Red Buff Blue</span><b id="b1">Aktif</b></div>
+  <div class="row"><span>🔵 Blue Buff Blue</span><b id="b2">Aktif</b></div>
+  <div class="row"><span>🔴 Red Buff Red</span><b id="b3">Aktif</b></div>
+  <div class="row"><span>🔵 Blue Buff Red</span><b id="b4">Aktif</b></div>
+ </div>
+
+ <div class="panel">
+  <h3>👥 Hero di Map</h3>
+  <div class="heroGrid" id="heroList"></div>
+ </div>
+
+ <div class="panel">
+  <h3>⚔️ Kontrol Pertandingan</h3>
+  <div class="controls">
+   <button onclick="addKill('blue')">+ Kill Blue</button>
+   <button onclick="addKill('red')">+ Kill Red</button>
+   <button onclick="takeObjective('turtle')">Ambil Turtle</button>
+   <button onclick="takeObjective('lord')">Ambil Lord</button>
+   <button onclick="teamFight()">Team Fight</button>
+   <button onclick="damageTower('blue')">Serang Turret Red</button>
+   <button onclick="damageTower('red')">Serang Turret Blue</button>
+  </div>
+ </div>
+
+ <div class="panel">
+  <h3>📜 Log Pertandingan</h3>
+  <div class="log" id="log">Pertandingan siap dimulai.</div>
+ </div>
+</aside>
+</main>
+
 <script>
-const $=id=>document.getElementById(id), heroes=['Aamon','Akai','Angela','Arlott','Atlas','Baxia','Beatrix','Benedetta','Brody','Cecilion','Chou','Claude','Clint','Dyrroth','Edith','Fanny','Fredrinn','Gloo','Gusion','Hayabusa','Ixia','Joy','Julian','Kadita','Karrie','Khufra','Lancelot','Ling','Lunox','Lylia','Mathilda','Melissa','Minotaur','Nolan','Novaria','Paquito','Pharsa','Roger','Ruby','Saber','Valentina','Vexana','Wanwan','Xavier','Yu Zhong','Yve','Zhuxin'];
-const roles=['EXP','JUNGLE','MID','GOLD','ROAM'];
-function makePlayers(){return ['R7','Nolan','Lemon','Skylar','Vyn'].map((n,i)=>({team:'a',role:roles[i],name:n,k:0,d:0,as:0,gold:2000})).concat(['Player 1','Player 2','Player 3','Player 4','Player 5'].map((n,i)=>({team:'b',role:roles[i],name:n,k:0,d:0,as:0,gold:2000})))}
-function game(){return {a:0,b:0,ta:0,tb:0,la:0,lb:0,ga:5000,gb:5000,sec:0,players:makePlayers(),draft:{banA:[],banB:[],pickA:[],pickB:[]}}}
-let S={a:'TEAM ALPHA',b:'TEAM OMEGA',ca:'HEAD COACH A',cb:'HEAD COACH B',format:'BO5',game:1,winsA:0,winsB:0,games:{},history:[]},timer=null;
-for(let i=1;i<=7;i++)S.games[i]=game();
-function G(){return S.games[S.game]}function short(s){return s.trim().split(/\s+/)[0]||'TEAM'}function notify(s){$('toast').textContent=s;$('toast').style.display='block';setTimeout(()=>$('toast').style.display='none',1800)}
-function save(){try{localStorage.setItem('mlbb-sim-v2',JSON.stringify(S))}catch(e){}}
-function load(){try{let x=JSON.parse(localStorage.getItem('mlbb-sim-v2'));if(x&&x.games)S=x}catch(e){}}
-function render(){let x=G();$('headA').textContent=S.a;$('headB').textContent=S.b;$('coachAView').textContent=S.ca;$('coachBView').textContent=S.cb;$('shortA').textContent=short(S.a);$('shortB').textContent=short(S.b);$('scoreA').textContent=x.a;$('scoreB').textContent=x.b;$('clock').textContent=String(Math.floor(x.sec/60)).padStart(2,'0')+':'+String(x.sec%60).padStart(2,'0');$('gameLabel').textContent=`GAME ${S.game} · ${S.format} · SERIES ${S.winsA}-${S.winsB}`;$('objA').textContent=`Turtle ${x.ta} · Lord ${x.la}`;$('objB').textContent=`Turtle ${x.tb} · Lord ${x.lb}`;$('teamTable').innerHTML=`<tr><td class="a">${short(S.a)}</td><td>${x.ga.toLocaleString()}</td><td>${x.a}</td><td>${x.ta}</td><td>${x.la}</td></tr><tr><td class="b">${short(S.b)}</td><td>${x.gb.toLocaleString()}</td><td>${x.b}</td><td>${x.tb}</td><td>${x.lb}</td></tr>`;renderMap();renderDraft();renderPlayers();renderHistory();save()}
-function renderMap(){let ns='http://www.w3.org/2000/svg',root=$('tokens');root.innerHTML='';G().players.forEach((p,i)=>{let c=document.createElementNS(ns,'circle');let t=G().sec,xx=(p.team==='a'?120:430)+Math.sin(t/13+i*2)*65+(i%2)*18,yy=(p.team==='a'?430:160)+Math.cos(t/15+i)*70+(i%3)*12;c.setAttribute('cx',xx);c.setAttribute('cy',yy);c.setAttribute('r',11);c.setAttribute('fill',p.team==='a'?'#39e8e2':'#ff4b83');c.setAttribute('stroke','#fff');c.setAttribute('stroke-width','2');root.append(c)})}
-function inc(team,type){let x=G();if(type==='kill'){x[team]++;let p=x.players.filter(q=>q.team===team);if(p.length){let k=p[Math.floor(Math.random()*p.length)];k.k++;let victim=x.players.filter(q=>q.team!==team);if(victim.length)victim[Math.floor(Math.random()*victim.length)].d++}}if(type==='turtle')x[team==='a'?'ta':'tb']++;if(type==='lord')x[team==='a'?'la':'lb']++;render()}
-function tick(){let x=G(),speed=Number($('speed').value||1);x.sec+=speed;x.ga+=Math.floor(40*speed);x.gb+=Math.floor(40*speed);if(x.sec%30===0){let team=Math.random()<.5?'a':'b';x[team==='a'?'ga':'gb']+=150;x.players.filter(p=>p.team===team).forEach(p=>p.gold+=150)}if(x.sec%55===0)inc(Math.random()<.5?'a':'b','kill');else render()}
-$('start').onclick=()=>{if(timer)return;timer=setInterval(tick,1000);notify('Simulasi berjalan')};$('pause').onclick=()=>{clearInterval(timer);timer=null;notify('Simulasi dijeda')};$('minute').onclick=()=>{G().sec+=60;render()};$('resetClock').onclick=()=>{G().sec=0;render()};function setWinner(t){let x=G();if(t==='a'&&x.a<=x.b)x.a=x.b+1;if(t==='b'&&x.b<=x.a)x.b=x.a+1;finishGame()}
-function finishGame(){let x=G(),win=x.a>x.b?'a':x.b>x.a?'b':'draw';if(win==='draw'){notify('Skor seri, tambahkan kill untuk menentukan pemenang');return}S.history.push({game:S.game,winner:win==='a'?S.a:S.b,score:`${x.a}-${x.b}`,time:x.sec});if(win==='a')S.winsA++;else S.winsB++;let needed=Math.ceil(Number(S.format.slice(2))/2);if(S.winsA>=needed||S.winsB>=needed){notify('Seri selesai! Pemenang: '+(S.winsA>S.winsB?S.a:S.b));clearInterval(timer);timer=null}else{S.game=Math.min(S.game+1,Number(S.format.slice(2)));notify('Game disimpan. Lanjut Game '+S.game)}render()}
-$('next').onclick=finishGame;function resetCurrent(){if(confirm('Reset data game aktif?')){S.games[S.game]=game();render()}}
-function applySettings(){S.a=$('nameA').value.trim()||'TEAM ALPHA';S.b=$('nameB').value.trim()||'TEAM OMEGA';S.ca=$('coachA').value;S.cb=$('coachB').value;S.format=$('format').value;S.game=Math.min(S.game,Number(S.format.slice(2)));render();notify('Pengaturan disimpan')}
-function newMatch(){if(!confirm('Mulai match baru? Riwayat lama tetap disimpan.'))return;clearInterval(timer);timer=null;S.game=1;S.winsA=0;S.winsB=0;S.games={};for(let i=1;i<=7;i++)S.games[i]=game();render()}
-function renderDraft(){let x=G().draft;$('heroGrid').innerHTML=heroes.map(h=>{let used=[...x.banA,...x.banB,...x.pickA,...x.pickB].includes(h);let picked=[...x.pickA,...x.pickB].includes(h);return `<div class="hero ${used?(picked?'picked':'banned'):''}" onclick="chooseHero('${h}')"><strong>${h}</strong><small>${picked?'PICKED':used?'BANNED':'TAP TO SELECT'}</small></div>`}).join('');['banA','banB','pickA','pickB'].forEach(k=>$(k).innerHTML=x[k].map(h=>`<span class="badge">${h}</span>`).join(' · ')||'<span class="small">—</span>')}
-function chooseHero(h){let x=G().draft,side=$('draftSide').value,act=$('draftAction').value,key=act==='ban'?'ban':'pick',k=key+(side==='a'?'A':'B');if([...x.banA,...x.banB,...x.pickA,...x.pickB].includes(h)){notify('Hero sudah dipilih atau di-ban');return}if(x[k].length>=5){notify('Maksimal 5 hero');return}x[k].push(h);render()}
-function clearDraft(){G().draft={banA:[],banB:[],pickA:[],pickB:[]};render()}
-function renderPlayers(){let ps=G().players;$('roster').innerHTML=ps.map((p,i)=>`<div class="player"><div class="row"><b class="${p.team}">${p.role} · ${p.team==='a'?short(S.a):short(S.b)}</b><span class="small">KDA ${(p.k+p.as)/(p.d||1)===Infinity?0:((p.k+p.as)/(p.d||1)).toFixed(1)}</span></div><input value="${esc(p.name)}" onchange="editPlayer(${i},'name',this.value)" aria-label="Nama pemain"><div class="numbers">${[['K',p.k],['D',p.d],['A',p.as],['Gold',p.gold]].map(([n,v])=>`<label class="field">${n}<input type="number" min="0" value="${v}" onchange="editPlayer(${i},'${n==='A'?'as':n==='Gold'?'gold':n.toLowerCase()}',this.value)"></label>`).join('')}</div></div>`).join('');let scores=ps.map(p=>({...p,score:p.k*3+p.as*1.5-p.d+ p.gold/10000})).sort((a,b)=>b.score-a.score);$('mvp').textContent=scores.length?`${scores[0].name} · ${scores[0].team==='a'?S.a:S.b} · ${scores[0].score.toFixed(1)} poin`:'Belum tersedia';$('playerTable').innerHTML=scores.map(p=>`<tr><td>${esc(p.name)}</td><td>${((p.k+p.as)/(p.d||1)).toFixed(1)}</td><td>${p.gold.toLocaleString()}</td><td>${p.score.toFixed(1)}</td></tr>`).join('')}
-function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
-function editPlayer(i,k,v){G().players[i][k]=k==='name'?v:Math.max(0,Number(v)||0);render()}
-function addPlayer(){G().players.push({team:'a',role:'SUB',name:'Substitute',k:0,d:0,as:0,gold:2000});render()}
-function resetRoster(){G().players=makePlayers();render()}
-function renderHistory(){$('historyList').innerHTML=S.history.slice().reverse().map(h=>`<div class="hist"><span>Game ${h.game} · ${h.score}</span><b class="winner">${esc(h.winner)}</b></div>`).join('')||'<span class="small">Belum ada hasil pertandingan.</span>'}
-function clearHistory(){if(confirm('Hapus seluruh riwayat?')){S.history=[];render()}}
-function exportData(){let blob=new Blob([JSON.stringify(S,null,2)],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='mlbb-match-data.json';a.click();URL.revokeObjectURL(a.href)}
-document.querySelectorAll('[data-tab]').forEach(b=>b.onclick=()=>{document.querySelectorAll('[data-tab]').forEach(x=>x.classList.toggle('active',x===b));document.querySelectorAll('.tabpane').forEach(x=>x.classList.toggle('show',x.id===b.dataset.tab))});
-load();$('nameA').value=S.a;$('nameB').value=S.b;$('coachA').value=S.ca;$('coachB').value=S.cb;$('format').value=S.format;render();
-</script></body></html>
+const $=id=>document.getElementById(id);
+const heroes=[
+ ['Nolan','Jungler','blue'],['Tigreal','Roam','blue'],
+ ['Valentina','Mid','blue'],['Brody','Gold','blue'],
+ ['Fredrinn','EXP','blue'],
+ ['Joy','Jungler','red'],['Minotaur','Roam','red'],
+ ['Lylia','Mid','red'],['Claude','Gold','red'],
+ ['Terizla','EXP','red']
+];
+
+const routes=[
+ [[100,580],[200,510],[300,430],[450,350],[550,270],[680,190],[800,110]],
+ [[100,600],[200,530],[320,450],[450,350],[570,280],[690,190],[800,110]],
+ [[450,620],[450,520],[450,430],[450,350],[450,260],[450,160],[450,70]],
+ [[100,100],[210,180],[320,260],[450,350],[570,440],[690,520],[800,600]],
+ [[100,590],[210,570],[320,480],[450,400],[580,350],[690,260],[800,110]],
+ [[100,580],[190,460],[270,350],[350,250],[450,350],[580,470],[800,590]],
+ [[100,600],[220,510],[320,430],[450,350],[550,390],[680,480],[800,590]],
+ [[450,620],[390,530],[450,440],[450,350],[450,260],[510,170],[450,70]],
+ [[100,100],[220,190],[330,270],[450,350],[570,440],[690,520],[800,600]],
+ [[100,590],[210,500],[310,410],[450,350],[570,280],[680,190],[800,110]]
+];
+
+let time=0,running=false,speed=1,last=0,raf=0;
+let blueKills=0,redKills=0,goldBlue=0,goldRed=0;
+let positions=heroes.map((h,i)=>({segment:0,p:0,x:routes[i][0][0],y:routes[i][0][1]}));
+let buffRespawn=[0,0,0,0];
+let towers=[
+ {team:'Blue',lane:'EXP',hp:100},
+ {team:'Blue',lane:'Mid',hp:100},
+ {team:'Blue',lane:'Gold',hp:100},
+ {team:'Red',lane:'EXP',hp:100},
+ {team:'Red',lane:'Mid',hp:100},
+ {team:'Red',lane:'Gold',hp:100}
+];
+
+function format(s){
+ return String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0');
+}
+function log(message){
+ $('log').innerHTML='<div>• '+format(time)+' '+message+'</div>'+$('log').innerHTML;
+}
+function svg(tag,attrs){
+ const el=document.createElementNS('http://www.w3.org/2000/svg',tag);
+ Object.entries(attrs).forEach(([k,v])=>el.setAttribute(k,v));
+ return el;
+}
+
+const heroElements=[];
+function init(){
+ const group=$('heroes');
+ heroes.forEach((hero,i)=>{
+  const g=svg('g',{});
+  const circle=svg('circle',{r:13,fill:hero[2]==='blue'?'#55baff':'#ff687e',stroke:'white','stroke-width':2});
+  const letter=svg('text',{x:0,y:4,'text-anchor':'middle','font-size':10,fill:'#07111f','font-weight':'bold'});
+  letter.textContent=hero[0][0];
+  const label=svg('text',{x:0,y:-18,'text-anchor':'middle',fill:'white','font-size':11,'font-weight':'bold',stroke:'#102016','stroke-width':3,'paint-order':'stroke'});
+  label.textContent=hero[0];
+  g.append(circle,letter,label);
+  group.append(g);
+  heroElements.push(g);
+ });
+ $('heroList').innerHTML=heroes.map(h=>
+  `<div class="hero"><b class="${h[2]}">${h[0]}</b><small>${h[1]}</small></div>`
+ ).join('');
+ drawTowers();
+ render();
+}
+function drawTowers(){
+ const group=$('turrets');group.innerHTML='';
+ const points=[[260,485],[450,445],[650,315],[250,215],[450,255],[650,415]];
+ towers.forEach((t,i)=>{
+  t.x=points[i][0];t.y=points[i][1];
+  const r=svg('rect',{x:t.x-10,y:t.y-10,width:20,height:20,rx:4,fill:t.team==='Blue'?'#56baff':'#ff687e',stroke:'white','stroke-width':2});
+  group.append(r);t.element=r;
+ });
+ renderTowers();
+}
+function renderTowers(){
+ $('towerStats').innerHTML=towers.map(t=>
+ `<div class="stat"><small>${t.team} • ${t.lane}</small><b>${t.hp>0?t.hp+'%':'HANCUR'}</b><div class="bar"><span style="width:${t.hp}%"></span></div></div>`
+ ).join('');
+ towers.forEach(t=>t.element.setAttribute('opacity',t.hp>0?1:.2));
+}
+function render(){
+ $('clock').textContent=format(time);
+ $('duration').textContent=format(time);
+ $('bk').textContent=blueKills;
+ $('rk').textContent=redKills;
+ $('kills').textContent=blueKills+' - '+redKills;
+ $('gb').textContent=goldBlue.toLocaleString('id-ID');
+ $('gr').textContent=goldRed.toLocaleString('id-ID');
+ const min=Math.floor(time/60);
+ $('phase').textContent=min<5?'EARLY GAME':min<12?'MID GAME':'LATE GAME';
+
+ $('turtleStatus').textContent=time<120?format(120-time):time<360?'AKTIF':'SELESAI';
+ $('lordStatus').textContent=time<480?format(480-time):'AKTIF';
+ $('turtle').setAttribute('opacity',time>=120&&time<360?1:.25);
+ $('lord').setAttribute('opacity',time>=480?1:.2);
+
+ buffRespawn.forEach((r,i)=>{
+  const active=time>=r;
+  $('b'+(i+1)).textContent=active?'Aktif':format(r-time);
+  const circles=$('buffMarkers').children;
+  circles[i].setAttribute('opacity',active?1:.2);
+ });
+}
+function moveHeroes(dt){
+ positions.forEach((p,i)=>{
+  const route=routes[i];
+  const a=route[p.segment],b=route[(p.segment+1)%route.length];
+  p.p+=dt*speed*.16;
+  if(p.p>=1){
+   p.p=0;
+   p.segment=(p.segment+1)%route.length;
+  }
+  const q=p.p;
+  p.x=a[0]+(b[0]-a[0])*q;
+  p.y=a[1]+(b[1]-a[1])*q;
+  heroElements[i].setAttribute('transform',`translate(${p.x} ${p.y})`);
+ });
+}
+function update(dt){
+ time+=dt*speed;
+ goldBlue+=dt*speed*35;
+ goldRed+=dt*speed*35;
+ moveHeroes(dt);
+
+ // Event otomatis berkala
+ if(Math.floor(time/35)>Math.floor((time-dt*speed)/35)){
+  if(Math.random()<.5)addKill('blue',true);
+  else addKill('red',true);
+  const target=towers.find(t=>t.hp>0);
+  if(target){
+   target.hp=Math.max(0,target.hp-5);
+   renderTowers();
+   if(target.hp===0)log('Turret '+target.team+' '+target.lane+' hancur!');
+  }
+ }
+ render();
+}
+function loop(ts){
+ if(!running)return;
+ if(!last)last=ts;
+ const dt=Math.min((ts-last)/1000,.05);
+ last=ts;
+ update(dt);
+ raf=requestAnimationFrame(loop);
+}
+function start(){
+ if(running)return;
+ running=true;last=0;
+ raf=requestAnimationFrame(loop);
+ log('Simulasi dimulai.');
+}
+function pause(){
+ running=false;
+ cancelAnimationFrame(raf);
+ log('Simulasi dijeda.');
+}
+function addKill(team,automatic=false){
+ if(team==='blue'){blueKills++;goldBlue+=200;}
+ else{redKills++;goldRed+=200;}
+ if(!automatic)log('Team '+team.toUpperCase()+' mendapatkan kill!');
+ render();
+}
+function takeObjective(type){
+ if(type==='turtle'){
+  if(time<120){log('Turtle belum muncul!');return;}
+  if(time>=360){log('Waktu Turtle sudah berakhir.');return;}
+  goldBlue+=300;
+  log('Team Blue mengamankan TURTLE! +300 gold.');
+ }else{
+  if(time<480){log('Lord belum muncul!');return;}
+  goldBlue+=500;
+  log('Team Blue mengamankan LORD! +500 gold.');
+ }
+ render();
+}
+function teamFight(){
+ if(Math.random()<.5){
+  blueKills+=2;goldBlue+=500;
+  log('TEAM FIGHT DIMENANGKAN TEAM BLUE!');
+ }else{
+  redKills+=2;goldRed+=500;
+  log('TEAM FIGHT DIMENANGKAN TEAM RED!');
+ }
+ render();
+}
+function damageTower(team){
+ const enemy=team==='blue'?'Red':'Blue';
+ const tower=towers.find(t=>t.team===enemy&&t.hp>0);
+ if(!tower){log('Semua turret '+enemy+' sudah hancur!');return;}
+ tower.hp=Math.max(0,tower.hp-20);
+ log('Turret '+enemy+' '+tower.lane+' terkena 20% damage.');
+ if(tower.hp===0)log('TURRET '+enemy+' '+tower.lane+' HANCUR!');
+ renderTowers();
+}
+$('start').onclick=start;
+$('pause').onclick=pause;
+$('speed').onclick=()=>{
+ speed=speed===1?2:speed===2?4:1;
+ $('speed').textContent='Kecepatan '+speed+'x';
+};
+$('reset').onclick=()=>{
+ pause();
+ time=0;blueKills=0;redKills=0;goldBlue=0;goldRed=0;
+ buffRespawn=[0,0,0,0];
+ positions=heroes.map((h,i)=>({segment:0,p:0,x:routes[i][0][0],y:routes[i][0][1]}));
+ positions.forEach((p,i)=>heroElements[i].setAttribute('transform',`translate(${p.x} ${p.y})`));
+ towers.forEach(t=>t.hp=100);
+ $('log').textContent='Pertandingan di-reset.';
+ renderTowers();render();
+ log('Map siap dimainkan kembali.');
+};
+init();
+positions.forEach((p,i)=>heroElements[i].setAttribute('transform',`translate(${p.x} ${p.y})`));
+</script>
+</body>
+</html>
