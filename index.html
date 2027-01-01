@@ -3,407 +3,404 @@
 <html lang="id">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>MLBB Match Simulator V3</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>MLBB Match Simulator V4</title>
 <style>
 *{box-sizing:border-box}
-body{margin:0;background:#08111f;color:#edf4ff;font-family:Arial,sans-serif}
-header{padding:17px;background:#101e33;border-bottom:1px solid #30445e;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px}
-h1{font-size:20px;margin:0}
-main{max-width:1300px;margin:auto;padding:14px;display:grid;grid-template-columns:1.7fr 1fr;gap:14px}
-.panel{background:#122139;border:1px solid #30445e;border-radius:14px;padding:13px;margin-bottom:13px}
-.score{display:flex;justify-content:space-between;align-items:center;text-align:center}
-.blue{color:#54baff}.red{color:#ff687e}.gold{color:#ffd36c}
-.score strong{font-size:30px}
-.clock{font-size:24px;font-weight:bold;color:#ffd36c}
-.map{width:100%;display:block;border-radius:12px;background:#183b32;border:1px solid #46634e}
-button,input{background:#203653;color:white;border:1px solid #496484;border-radius:8px;padding:10px;margin:3px;cursor:pointer}
-button.primary{background:#176aa8}
-button.danger{background:#783247}
-.controls{display:flex;flex-wrap:wrap;gap:5px;margin-top:10px}
-.stats{display:grid;grid-template-columns:1fr 1fr;gap:8px}
-.stat{background:#091525;border:1px solid #2c405a;border-radius:9px;padding:10px}
-.stat b{display:block;font-size:17px;margin-top:5px}
-.row{display:flex;justify-content:space-between;padding:10px 0;border-bottom:1px solid #30445e}
-.row:last-child{border:0}
-.bar{height:7px;background:#34445b;border-radius:10px;overflow:hidden;margin-top:5px}
-.bar span{display:block;height:100%;background:#ffd36c}
-.heroGrid{display:grid;grid-template-columns:1fr 1fr;gap:6px}
-.hero{padding:8px;background:#091525;border-radius:8px;font-size:12px}
-.log{font-size:12px;line-height:1.8;color:#bdcce0;max-height:180px;overflow:auto}
-small{color:#9db0ca}
-@media(max-width:800px){main{grid-template-columns:1fr;padding:8px}}
+body{margin:0;background:#080e18;color:#fff;font-family:Arial,sans-serif}
+button{cursor:pointer;border:0;border-radius:9px;padding:10px 13px;color:white;background:#354b68;font-weight:bold}
+button:active{transform:scale(.96)}
+header{padding:15px;background:#111c2d;border-bottom:1px solid #33445e;display:flex;justify-content:space-between;align-items:center;gap:10px}
+header h2{font-size:18px;margin:0}
+header span{font-size:11px;color:#a9b9d1}
+.container{max-width:1200px;margin:auto;padding:12px}
+.panel{background:#111c2d;border:1px solid #293b55;border-radius:13px;padding:12px;margin-bottom:12px}
+.score{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;text-align:center}
+.score strong{font-size:25px}
+.blueText{color:#55b8ff}.redText{color:#ff6876}
+.controls{display:flex;gap:7px;flex-wrap:wrap}
+.primary{background:#7257ed}.danger{background:#c43e56}.green{background:#16865c}
+#arena{width:100%;overflow:hidden;border-radius:12px;background:#153c2c;position:relative}
+svg{width:100%;height:auto;display:block;touch-action:pan-y}
+#log{height:100px;overflow:auto;font-size:12px;color:#c0d0e4;line-height:1.6}
+.small{font-size:11px;color:#9db0c9}
+.maplabel{font-size:16px;font-weight:bold;fill:white;stroke:#10251a;stroke-width:3px;paint-order:stroke}
+.heroLabel{font-size:12px;font-weight:bold;fill:white;stroke:#07121b;stroke-width:3px;paint-order:stroke}
+#mapStatus{color:#8fe4b6;font-size:12px;padding:8px 0}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.objective{background:#17283b;padding:10px;border-radius:9px;font-size:13px}
+.health{height:6px;background:#34445a;border-radius:9px;overflow:hidden;margin-top:6px}
+.health i{display:block;height:100%;background:#4bd38a;width:100%}
+@media(max-width:600px){
+ header h2{font-size:15px}
+ .container{padding:7px}
+ .panel{padding:9px}
+ button{font-size:11px;padding:9px}
+ .score strong{font-size:20px}
+}
 </style>
 </head>
 <body>
 <header>
- <div><h1>⚔️ MLBB MATCH SIMULATOR <span class="blue">V3</span></h1><small>Advanced Land of Dawn Simulation</small></div>
- <div class="clock" id="clock">00:00</div>
+ <div>
+  <h2>⚔️ MLBB MATCH SIMULATOR</h2>
+  <span>V4 · LAND OF DAWN ARENA</span>
+ </div>
+ <span>FAN-MADE SIMULATOR</span>
 </header>
 
-<main>
-<section>
- <div class="panel">
+<main class="container">
+ <section class="panel">
   <div class="score">
-   <div><b class="blue" id="blueName">TEAM BLUE</b><br><strong id="bk">0</strong></div>
-   <div><small>GAME 1 • SIMULATOR</small><br><b id="phase">EARLY GAME</b></div>
-   <div><b class="red" id="redName">TEAM RED</b><br><strong id="rk">0</strong></div>
+   <div><span class="blueText">BLUE TEAM</span><br><strong id="blueScore">0</strong></div>
+   <div><span class="small">MATCH TIME</span><br><strong id="clock">00:00</strong></div>
+   <div><span class="redText">RED TEAM</span><br><strong id="redScore">0</strong></div>
   </div>
- </div>
+  <div style="display:flex;justify-content:space-between;margin-top:12px;font-size:12px">
+   <span id="blueGold" class="blueText">Gold 0</span>
+   <span id="redGold" class="redText">Gold 0</span>
+  </div>
+ </section>
 
- <div class="panel">
-  <svg class="map" id="map" viewBox="0 0 900 700">
-   <defs>
-    <pattern id="grass" width="35" height="35" patternUnits="userSpaceOnUse">
-     <circle cx="8" cy="8" r="2" fill="#477c56"/>
-     <circle cx="26" cy="25" r="2" fill="#477c56"/>
-    </pattern>
-   </defs>
-   <rect width="900" height="700" fill="#194333"/>
-   <rect width="900" height="700" fill="url(#grass)"/>
-
-   <!-- Jalur utama -->
-   <path d="M100 600 L450 350 L800 100 M100 100 L450 350 L800 600 M450 40 L450 660"
-    stroke="#b5b8a0" stroke-width="35" opacity=".17" fill="none"/>
-   <path d="M100 600 L450 350 L800 100 M100 100 L450 350 L800 600 M450 40 L450 660"
-    stroke="#d6d8c2" stroke-width="18" opacity=".35" fill="none"/>
-
-   <!-- Sungai -->
-   <path d="M170 350 Q320 270 450 350 T730 350"
-    stroke="#248dc2" stroke-width="42" fill="none" opacity=".7"/>
-
-   <!-- Area jungle -->
-   <g fill="#246344" stroke="#4b9463" stroke-width="3">
-    <ellipse cx="270" cy="205" rx="100" ry="70"/>
-    <ellipse cx="630" cy="205" rx="100" ry="70"/>
-    <ellipse cx="270" cy="495" rx="100" ry="70"/>
-    <ellipse cx="630" cy="495" rx="100" ry="70"/>
-   </g>
-   <g fill="#c1e9c8" font-size="15" text-anchor="middle">
-    <text x="270" y="210">JUNGLE</text>
-    <text x="630" y="210">JUNGLE</text>
-    <text x="270" y="500">JUNGLE</text>
-    <text x="630" y="500">JUNGLE</text>
-   </g>
-
-   <!-- Base -->
-   <rect x="25" y="545" width="105" height="105" rx="18" fill="#155c99" stroke="#65c4ff" stroke-width="4"/>
-   <text x="77" y="600" fill="white" font-size="15" text-anchor="middle">BLUE BASE</text>
-   <rect x="770" y="50" width="105" height="105" rx="18" fill="#8b3047" stroke="#ff8294" stroke-width="4"/>
-   <text x="822" y="105" fill="white" font-size="15" text-anchor="middle">RED BASE</text>
-
-   <!-- Turret -->
-   <g id="turrets"></g>
-
-   <!-- Buff -->
-   <g id="buffMarkers">
-    <circle cx="245" cy="185" r="14" fill="#f05b49" stroke="white" stroke-width="2"/>
-    <circle cx="655" cy="515" r="14" fill="#46baff" stroke="white" stroke-width="2"/>
-    <circle cx="245" cy="515" r="14" fill="#f05b49" stroke="white" stroke-width="2"/>
-    <circle cx="655" cy="185" r="14" fill="#46baff" stroke="white" stroke-width="2"/>
-   </g>
-
-   <!-- Turtle dan Lord -->
-   <g id="turtle">
-    <circle cx="450" cy="305" r="21" fill="#e9c35d" stroke="white" stroke-width="3"/>
-    <text x="450" y="311" text-anchor="middle" fill="#30250b" font-weight="bold">T</text>
-    <text x="450" y="275" text-anchor="middle" fill="white">TURTLE</text>
-   </g>
-   <g id="lord" opacity="0">
-    <circle cx="450" cy="405" r="24" fill="#a68aff" stroke="white" stroke-width="3"/>
-    <text x="450" y="411" text-anchor="middle" fill="#21133f" font-weight="bold">L</text>
-    <text x="450" y="445" text-anchor="middle" fill="white">LORD</text>
-   </g>
-
-   <!-- Monster jungle -->
-   <g id="monsters">
-    <circle cx="310" cy="235" r="10" fill="#a8dc76"/>
-    <circle cx="590" cy="465" r="10" fill="#a8dc76"/>
-    <circle cx="310" cy="465" r="10" fill="#a8dc76"/>
-    <circle cx="590" cy="235" r="10" fill="#a8dc76"/>
-   </g>
-
-   <!-- Hero -->
-   <g id="heroes"></g>
-  </svg>
+ <section class="panel">
   <div class="controls">
-   <button class="primary" id="start">▶ Mulai</button>
-   <button id="pause">Ⅱ Pause</button>
-   <button id="speed">Kecepatan 1x</button>
-   <button class="danger" id="reset">↻ Reset</button>
+   <button class="primary" id="start">▶ MULAI</button>
+   <button id="pause">Ⅱ JEDA</button>
+   <button class="danger" id="reset">↻ RESET</button>
+   <button id="speed">1x SPEED</button>
   </div>
- </div>
+  <div id="mapStatus">SIMULATOR SIAP · 10 HERO</div>
+ </section>
 
- <div class="panel">
-  <h3>🏰 Kondisi Turret</h3>
-  <div class="stats" id="towerStats"></div>
- </div>
-</section>
+ <section class="panel">
+  <div id="arena">
+   <svg id="map" viewBox="0 0 900 900" aria-label="Peta arena simulator MOBA">
+    <defs>
+     <pattern id="grass" width="30" height="30" patternUnits="userSpaceOnUse">
+      <rect width="30" height="30" fill="#17452e"/>
+      <circle cx="7" cy="9" r="2" fill="#205b3b"/>
+      <circle cx="22" cy="24" r="2" fill="#205b3b"/>
+     </pattern>
+     <pattern id="water" width="20" height="20" patternUnits="userSpaceOnUse">
+      <rect width="20" height="20" fill="#287da0"/>
+      <path d="M0 10 Q5 5 10 10 T20 10" fill="none" stroke="#55b4d1" stroke-width="2"/>
+     </pattern>
+    </defs>
+    <rect width="900" height="900" fill="url(#grass)"/>
 
-<aside>
- <div class="panel">
-  <h3>📊 Statistik Pertandingan</h3>
-  <div class="stats">
-   <div class="stat"><small>Durasi</small><b id="duration">00:00</b></div>
-   <div class="stat"><small>Total Kill</small><b id="kills">0 - 0</b></div>
-   <div class="stat"><small>Gold Blue</small><b id="gb">0</b></div>
-   <div class="stat"><small>Gold Red</small><b id="gr">0</b></div>
+    <!-- Jungle -->
+    <g fill="#103c27" stroke="#34764b" stroke-width="4">
+     <path d="M140 140 L300 100 420 190 350 340 180 330Z"/>
+     <path d="M580 570 L760 550 810 730 670 810 530 700Z"/>
+     <path d="M140 590 L310 550 390 710 260 810 110 700Z"/>
+     <path d="M580 130 L750 100 820 260 700 350 540 290Z"/>
+     <path d="M380 100 L510 100 540 210 430 280 350 210Z"/>
+    </g>
+
+    <!-- River -->
+    <path d="M40 440 Q240 350 390 450 T860 440 L860 500 Q650 530 470 490 T40 500Z" fill="url(#water)" stroke="#6bc6dd" stroke-width="3"/>
+
+    <!-- Lanes -->
+    <g fill="none" stroke="#d5c59a" stroke-width="28" stroke-linecap="round">
+     <path d="M75 75 L825 825"/>
+     <path d="M75 450 L825 450"/>
+     <path d="M75 825 L825 75"/>
+    </g>
+    <g fill="none" stroke="#f0dfb3" stroke-width="2" stroke-dasharray="10 13">
+     <path d="M75 75 L825 825"/>
+     <path d="M75 450 L825 450"/>
+     <path d="M75 825 L825 75"/>
+    </g>
+
+    <!-- Bushes -->
+    <g fill="#28703e" stroke="#68a95a" stroke-width="3">
+     <ellipse cx="260" cy="370" rx="40" ry="19"/>
+     <ellipse cx="650" cy="530" rx="40" ry="19"/>
+     <ellipse cx="430" cy="270" rx="40" ry="18"/>
+     <ellipse cx="470" cy="650" rx="40" ry="18"/>
+     <ellipse cx="210" cy="530" rx="35" ry="18"/>
+     <ellipse cx="700" cy="370" rx="35" ry="18"/>
+    </g>
+
+    <!-- Base -->
+    <circle cx="80" cy="80" r="47" fill="#1479bc" stroke="#8ad6ff" stroke-width="6"/>
+    <circle cx="820" cy="820" r="47" fill="#c3334a" stroke="#ff9ba6" stroke-width="6"/>
+    <text x="80" y="145" text-anchor="middle" class="maplabel">BLUE BASE</text>
+    <text x="820" y="885" text-anchor="middle" class="maplabel">RED BASE</text>
+
+    <!-- Turrets -->
+    <g id="turrets"></g>
+
+    <!-- Jungle camps -->
+    <g>
+     <circle cx="300" cy="245" r="21" fill="#4da5ef" stroke="#a8dcff" stroke-width="3"/>
+     <text x="300" y="251" text-anchor="middle" class="maplabel">B</text>
+     <text x="300" y="280" text-anchor="middle" class="maplabel">BLUE BUFF</text>
+     <circle cx="600" cy="655" r="21" fill="#e84b54" stroke="#ffb1a9" stroke-width="3"/>
+     <text x="600" y="661" text-anchor="middle" class="maplabel">R</text>
+     <text x="600" y="692" text-anchor="middle" class="maplabel">RED BUFF</text>
+     <g fill="#c4a04e" stroke="#ffe09b" stroke-width="3">
+      <circle cx="245" cy="650" r="16"/>
+      <circle cx="670" cy="240" r="16"/>
+      <circle cx="370" cy="200" r="13"/>
+      <circle cx="530" cy="710" r="13"/>
+     </g>
+     <text x="245" y="685" text-anchor="middle" class="maplabel">JUNGLE</text>
+     <text x="670" y="275" text-anchor="middle" class="maplabel">JUNGLE</text>
+    </g>
+
+    <!-- Objectives -->
+    <g>
+     <circle cx="450" cy="350" r="32" fill="#d6a83e" stroke="#fff0a0" stroke-width="4"/>
+     <text x="450" y="358" text-anchor="middle" class="maplabel">T</text>
+     <text x="450" y="310" text-anchor="middle" class="maplabel">TURTLE</text>
+     <circle cx="450" cy="570" r="35" fill="#9d76d4" stroke="#e6caff" stroke-width="4"/>
+     <text x="450" y="578" text-anchor="middle" class="maplabel">L</text>
+     <text x="450" y="620" text-anchor="middle" class="maplabel">LORD</text>
+    </g>
+
+    <text x="150" y="155" class="maplabel">EXP LANE</text>
+    <text x="400" y="420" class="maplabel">MID LANE</text>
+    <text x="700" y="140" class="maplabel">GOLD LANE</text>
+    <g id="heroes"></g>
+   </svg>
   </div>
- </div>
+  <p class="small">Arena top-down bergaya MOBA. Geser layar untuk melihat seluruh map.</p>
+ </section>
 
- <div class="panel">
-  <h3>🎯 Objektif</h3>
-  <div class="row"><span>🐢 Turtle</span><b id="turtleStatus">02:00</b></div>
-  <div class="row"><span>👑 Lord</span><b id="lordStatus">08:00</b></div>
-  <div class="row"><span>🔴 Red Buff Blue</span><b id="b1">Aktif</b></div>
-  <div class="row"><span>🔵 Blue Buff Blue</span><b id="b2">Aktif</b></div>
-  <div class="row"><span>🔴 Red Buff Red</span><b id="b3">Aktif</b></div>
-  <div class="row"><span>🔵 Blue Buff Red</span><b id="b4">Aktif</b></div>
- </div>
-
- <div class="panel">
-  <h3>👥 Hero di Map</h3>
-  <div class="heroGrid" id="heroList"></div>
- </div>
-
- <div class="panel">
-  <h3>⚔️ Kontrol Pertandingan</h3>
+ <section class="panel">
+  <h3>🎯 Battle Controls</h3>
   <div class="controls">
-   <button onclick="addKill('blue')">+ Kill Blue</button>
-   <button onclick="addKill('red')">+ Kill Red</button>
-   <button onclick="takeObjective('turtle')">Ambil Turtle</button>
-   <button onclick="takeObjective('lord')">Ambil Lord</button>
-   <button onclick="teamFight()">Team Fight</button>
-   <button onclick="damageTower('blue')">Serang Turret Red</button>
-   <button onclick="damageTower('red')">Serang Turret Blue</button>
+   <button class="green" id="killBlue">Blue Kill +1</button>
+   <button class="danger" id="killRed">Red Kill +1</button>
+   <button id="fight">⚔ Team Fight</button>
+   <button id="attackTower">🏰 Serang Turret</button>
+   <button id="takeTurtle">🐢 Ambil Turtle</button>
+   <button id="takeLord">🐉 Ambil Lord</button>
   </div>
- </div>
+ </section>
 
- <div class="panel">
-  <h3>📜 Log Pertandingan</h3>
-  <div class="log" id="log">Pertandingan siap dimulai.</div>
- </div>
-</aside>
+ <section class="grid">
+  <div class="objective">
+   <b>🐢 TURTLE</b>
+   <div id="turtleState">Tersedia</div>
+   <div class="health"><i id="turtleHp"></i></div>
+  </div>
+  <div class="objective">
+   <b>🐉 LORD</b>
+   <div id="lordState">Belum tersedia</div>
+   <div class="health"><i id="lordHp"></i></div>
+  </div>
+  <div class="objective">
+   <b>🔵 BLUE BUFF</b>
+   <div id="blueBuff">Tersedia</div>
+  </div>
+  <div class="objective">
+   <b>🔴 RED BUFF</b>
+   <div id="redBuff">Tersedia</div>
+  </div>
+ </section>
+
+ <section class="panel">
+  <h3>🏰 Turret Status</h3>
+  <div id="towerStatus" class="small"></div>
+ </section>
+
+ <section class="panel">
+  <h3>📜 Match Log</h3>
+  <div id="log">Simulator siap. Tekan MULAI untuk menjalankan pertandingan.</div>
+ </section>
+ <p class="small">MLBB Match Simulator V4 · Fan-made project, bukan game resmi atau layanan Moonton.</p>
 </main>
 
 <script>
+(()=>{
+"use strict";
 const $=id=>document.getElementById(id);
-const heroes=[
- ['Nolan','Jungler','blue'],['Tigreal','Roam','blue'],
- ['Valentina','Mid','blue'],['Brody','Gold','blue'],
- ['Fredrinn','EXP','blue'],
- ['Joy','Jungler','red'],['Minotaur','Roam','red'],
- ['Lylia','Mid','red'],['Claude','Gold','red'],
- ['Terizla','EXP','red']
-];
-
+let state={time:0,blue:0,red:0,bg:0,rg:0,running:false,speed:1,last:0,raf:0};
+let turtle={hp:100,ready:true};
+let lord={hp:100,ready:false};
+let towers=[];
+let buff={blue:0,red:0};
+let heroes=[];
 const routes=[
- [[100,580],[200,510],[300,430],[450,350],[550,270],[680,190],[800,110]],
- [[100,600],[200,530],[320,450],[450,350],[570,280],[690,190],[800,110]],
- [[450,620],[450,520],[450,430],[450,350],[450,260],[450,160],[450,70]],
- [[100,100],[210,180],[320,260],[450,350],[570,440],[690,520],[800,600]],
- [[100,590],[210,570],[320,480],[450,400],[580,350],[690,260],[800,110]],
- [[100,580],[190,460],[270,350],[350,250],[450,350],[580,470],[800,590]],
- [[100,600],[220,510],[320,430],[450,350],[550,390],[680,480],[800,590]],
- [[450,620],[390,530],[450,440],[450,350],[450,260],[510,170],[450,70]],
- [[100,100],[220,190],[330,270],[450,350],[570,440],[690,520],[800,600]],
- [[100,590],[210,500],[310,410],[450,350],[570,280],[680,190],[800,110]]
+ [[80,80],[220,220],[390,390],[600,600],[820,820]],
+ [[80,450],[250,450],[450,450],[650,450],[820,450]],
+ [[80,820],[220,680],[390,510],[600,300],[820,80]]
 ];
+const names=['Fighter','Tank','Mage','Assassin','Marksman','Fighter','Tank','Mage','Assassin','Marksman'];
 
-let time=0,running=false,speed=1,last=0,raf=0;
-let blueKills=0,redKills=0,goldBlue=0,goldRed=0;
-let positions=heroes.map((h,i)=>({segment:0,p:0,x:routes[i][0][0],y:routes[i][0][1]}));
-let buffRespawn=[0,0,0,0];
-let towers=[
- {team:'Blue',lane:'EXP',hp:100},
- {team:'Blue',lane:'Mid',hp:100},
- {team:'Blue',lane:'Gold',hp:100},
- {team:'Red',lane:'EXP',hp:100},
- {team:'Red',lane:'Mid',hp:100},
- {team:'Red',lane:'Gold',hp:100}
-];
-
-function format(s){
- return String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0');
+function makeTowers(){
+ const positions=[
+ [220,220,'blue'],[390,390,'blue'],
+ [220,450,'blue'],[390,450,'blue'],
+ [220,680,'blue'],[390,510,'blue'],
+ [680,220,'red'],[510,390,'red'],
+ [680,450,'red'],[510,450,'red'],
+ [680,680,'red'],[510,510,'red']
+ ];
+ $('turrets').innerHTML='';
+ towers=positions.map((p,i)=>{
+  const c=document.createElementNS('http://www.w3.org/2000/svg','circle');
+  c.setAttribute('cx',p[0]);c.setAttribute('cy',p[1]);
+  c.setAttribute('r',i%2?13:17);
+  c.setAttribute('fill',p[2]==='blue'?'#4daaff':'#fa6572');
+  c.setAttribute('stroke','#fff');c.setAttribute('stroke-width','3');
+  $('turrets').append(c);
+  return {x:p[0],y:p[1],team:p[2],hp:100,element:c};
+ });
+}
+function makeHeroes(){
+ $('heroes').innerHTML='';
+ heroes=names.map((name,i)=>{
+  const team=i<5?'blue':'red';
+  const c=document.createElementNS('http://www.w3.org/2000/svg','circle');
+  c.setAttribute('r',14);
+  c.setAttribute('fill',team==='blue'?'#168bdb':'#e34b59');
+  c.setAttribute('stroke','#fff');c.setAttribute('stroke-width','3');
+  const t=document.createElementNS('http://www.w3.org/2000/svg','text');
+  t.setAttribute('text-anchor','middle');t.setAttribute('class','heroLabel');
+  t.textContent=(team==='blue'?'B':'R')+(i%5+1);
+  $('heroes').append(c,t);
+  return {team,name,path:routes[i%3].slice(),progress:i*.06,c,t};
+ });
+ placeHeroes();
+}
+function placeHeroes(){
+ heroes.forEach(h=>{
+  const path=h.path;
+  const scaled=(h.progress%1)*(path.length-1);
+  const index=Math.min(Math.floor(scaled),path.length-2);
+  const f=scaled-index,a=path[index],b=path[index+1];
+  const x=a[0]+(b[0]-a[0])*f,y=a[1]+(b[1]-a[1])*f;
+  h.c.setAttribute('cx',x);h.c.setAttribute('cy',y);
+  h.t.setAttribute('x',x);h.t.setAttribute('y',y-20);
+ });
 }
 function log(message){
- $('log').innerHTML='<div>• '+format(time)+' '+message+'</div>'+$('log').innerHTML;
+ const el=$('log');
+ const time=clock();
+ el.innerHTML='<div>['+time+'] '+message+'</div>'+el.innerHTML;
 }
-function svg(tag,attrs){
- const el=document.createElementNS('http://www.w3.org/2000/svg',tag);
- Object.entries(attrs).forEach(([k,v])=>el.setAttribute(k,v));
- return el;
+function clock(){
+ const m=Math.floor(state.time/60),s=Math.floor(state.time%60);
+ return String(m).padStart(2,'0')+':'+String(s).padStart(2,'0');
 }
-
-const heroElements=[];
-function init(){
- const group=$('heroes');
- heroes.forEach((hero,i)=>{
-  const g=svg('g',{});
-  const circle=svg('circle',{r:13,fill:hero[2]==='blue'?'#55baff':'#ff687e',stroke:'white','stroke-width':2});
-  const letter=svg('text',{x:0,y:4,'text-anchor':'middle','font-size':10,fill:'#07111f','font-weight':'bold'});
-  letter.textContent=hero[0][0];
-  const label=svg('text',{x:0,y:-18,'text-anchor':'middle',fill:'white','font-size':11,'font-weight':'bold',stroke:'#102016','stroke-width':3,'paint-order':'stroke'});
-  label.textContent=hero[0];
-  g.append(circle,letter,label);
-  group.append(g);
-  heroElements.push(g);
- });
- $('heroList').innerHTML=heroes.map(h=>
-  `<div class="hero"><b class="${h[2]}">${h[0]}</b><small>${h[1]}</small></div>`
+function update(){
+ $('blueScore').textContent=state.blue;
+ $('redScore').textContent=state.red;
+ $('blueGold').textContent='Gold '+state.bg;
+ $('redGold').textContent='Gold '+state.rg;
+ $('clock').textContent=clock();
+ $('mapStatus').textContent=state.running?'MATCH LIVE · '+clock()+' · '+state.speed+'x':'SIMULATOR '+(state.time?'PAUSED':'READY');
+ $('turtleState').textContent=turtle.ready?'Tersedia':'Dikalahkan · respawn 120 detik';
+ $('lordState').textContent=lord.ready?'Tersedia':'Belum tersedia';
+ $('turtleHp').style.width=turtle.hp+'%';
+ $('lordHp').style.width=lord.hp+'%';
+ $('blueBuff').textContent=buff.blue>0?'Respawn '+Math.ceil(buff.blue)+'s':'Tersedia';
+ $('redBuff').textContent=buff.red>0?'Respawn '+Math.ceil(buff.red)+'s':'Tersedia';
+ $('towerStatus').innerHTML=towers.map((t,i)=>
+  '<div>'+(t.team==='blue'?'Blue':'Red')+' Turret '+(i%6+1)+' — '+Math.ceil(t.hp)+'% HP</div>'
  ).join('');
- drawTowers();
- render();
 }
-function drawTowers(){
- const group=$('turrets');group.innerHTML='';
- const points=[[260,485],[450,445],[650,315],[250,215],[450,255],[650,415]];
- towers.forEach((t,i)=>{
-  t.x=points[i][0];t.y=points[i][1];
-  const r=svg('rect',{x:t.x-10,y:t.y-10,width:20,height:20,rx:4,fill:t.team==='Blue'?'#56baff':'#ff687e',stroke:'white','stroke-width':2});
-  group.append(r);t.element=r;
+function frame(now){
+ if(!state.running)return;
+ const dt=Math.min((now-state.last)/1000,.05)||0;
+ state.last=now;
+ state.time+=dt*state.speed;
+ heroes.forEach((h,i)=>{
+  h.progress+=dt*state.speed*(.012+(i%3)*.002);
  });
- renderTowers();
-}
-function renderTowers(){
- $('towerStats').innerHTML=towers.map(t=>
- `<div class="stat"><small>${t.team} • ${t.lane}</small><b>${t.hp>0?t.hp+'%':'HANCUR'}</b><div class="bar"><span style="width:${t.hp}%"></span></div></div>`
- ).join('');
- towers.forEach(t=>t.element.setAttribute('opacity',t.hp>0?1:.2));
-}
-function render(){
- $('clock').textContent=format(time);
- $('duration').textContent=format(time);
- $('bk').textContent=blueKills;
- $('rk').textContent=redKills;
- $('kills').textContent=blueKills+' - '+redKills;
- $('gb').textContent=goldBlue.toLocaleString('id-ID');
- $('gr').textContent=goldRed.toLocaleString('id-ID');
- const min=Math.floor(time/60);
- $('phase').textContent=min<5?'EARLY GAME':min<12?'MID GAME':'LATE GAME';
-
- $('turtleStatus').textContent=time<120?format(120-time):time<360?'AKTIF':'SELESAI';
- $('lordStatus').textContent=time<480?format(480-time):'AKTIF';
- $('turtle').setAttribute('opacity',time>=120&&time<360?1:.25);
- $('lord').setAttribute('opacity',time>=480?1:.2);
-
- buffRespawn.forEach((r,i)=>{
-  const active=time>=r;
-  $('b'+(i+1)).textContent=active?'Aktif':format(r-time);
-  const circles=$('buffMarkers').children;
-  circles[i].setAttribute('opacity',active?1:.2);
- });
-}
-function moveHeroes(dt){
- positions.forEach((p,i)=>{
-  const route=routes[i];
-  const a=route[p.segment],b=route[(p.segment+1)%route.length];
-  p.p+=dt*speed*.16;
-  if(p.p>=1){
-   p.p=0;
-   p.segment=(p.segment+1)%route.length;
-  }
-  const q=p.p;
-  p.x=a[0]+(b[0]-a[0])*q;
-  p.y=a[1]+(b[1]-a[1])*q;
-  heroElements[i].setAttribute('transform',`translate(${p.x} ${p.y})`);
- });
-}
-function update(dt){
- time+=dt*speed;
- goldBlue+=dt*speed*35;
- goldRed+=dt*speed*35;
- moveHeroes(dt);
-
- // Event otomatis berkala
- if(Math.floor(time/35)>Math.floor((time-dt*speed)/35)){
-  if(Math.random()<.5)addKill('blue',true);
-  else addKill('red',true);
-  const target=towers.find(t=>t.hp>0);
-  if(target){
-   target.hp=Math.max(0,target.hp-5);
-   renderTowers();
-   if(target.hp===0)log('Turret '+target.team+' '+target.lane+' hancur!');
-  }
- }
- render();
-}
-function loop(ts){
- if(!running)return;
- if(!last)last=ts;
- const dt=Math.min((ts-last)/1000,.05);
- last=ts;
- update(dt);
- raf=requestAnimationFrame(loop);
+ placeHeroes();
+ buff.blue=Math.max(0,buff.blue-dt*state.speed);
+ buff.red=Math.max(0,buff.red-dt*state.speed);
+ update();
+ state.raf=requestAnimationFrame(frame);
 }
 function start(){
- if(running)return;
- running=true;last=0;
- raf=requestAnimationFrame(loop);
- log('Simulasi dimulai.');
+ if(state.running)return;
+ state.running=true;state.last=performance.now();
+ state.raf=requestAnimationFrame(frame);
+ log('Pertandingan dimulai.');
+ update();
 }
 function pause(){
- running=false;
- cancelAnimationFrame(raf);
- log('Simulasi dijeda.');
+ state.running=false;cancelAnimationFrame(state.raf);
+ log('Pertandingan dijeda.');update();
 }
-function addKill(team,automatic=false){
- if(team==='blue'){blueKills++;goldBlue+=200;}
- else{redKills++;goldRed+=200;}
- if(!automatic)log('Team '+team.toUpperCase()+' mendapatkan kill!');
- render();
+function reset(){
+ pause();
+ state.time=0;state.blue=0;state.red=0;state.bg=0;state.rg=0;
+ turtle={hp:100,ready:true};lord={hp:100,ready:false};
+ buff={blue:0,red:0};
+ makeTowers();makeHeroes();
+ $('log').textContent='Simulator direset. Pertandingan siap.';
+ update();
 }
-function takeObjective(type){
- if(type==='turtle'){
-  if(time<120){log('Turtle belum muncul!');return;}
-  if(time>=360){log('Waktu Turtle sudah berakhir.');return;}
-  goldBlue+=300;
-  log('Team Blue mengamankan TURTLE! +300 gold.');
- }else{
-  if(time<480){log('Lord belum muncul!');return;}
-  goldBlue+=500;
-  log('Team Blue mengamankan LORD! +500 gold.');
- }
- render();
+function kill(team){
+ if(team==='blue'){state.blue++;state.bg+=200;}
+ else{state.red++;state.rg+=200;}
+ log((team==='blue'?'Blue':'Red')+' mendapatkan kill!');
+ update();
 }
 function teamFight(){
- if(Math.random()<.5){
-  blueKills+=2;goldBlue+=500;
-  log('TEAM FIGHT DIMENANGKAN TEAM BLUE!');
- }else{
-  redKills+=2;goldRed+=500;
-  log('TEAM FIGHT DIMENANGKAN TEAM RED!');
- }
- render();
+ const winner=Math.random()<.5?'blue':'red';
+ kill(winner);
+ log('Team fight selesai. '+winner.toUpperCase()+' unggul.');
 }
-function damageTower(team){
- const enemy=team==='blue'?'Red':'Blue';
- const tower=towers.find(t=>t.team===enemy&&t.hp>0);
- if(!tower){log('Semua turret '+enemy+' sudah hancur!');return;}
- tower.hp=Math.max(0,tower.hp-20);
- log('Turret '+enemy+' '+tower.lane+' terkena 20% damage.');
- if(tower.hp===0)log('TURRET '+enemy+' '+tower.lane+' HANCUR!');
- renderTowers();
+function attackTower(){
+ const team=prompt('Tim yang menyerang? Ketik blue atau red','blue');
+ if(!team||!['blue','red'].includes(team.toLowerCase()))return;
+ const target=towers.find(t=>t.team!==team.toLowerCase()&&t.hp>0);
+ if(!target){log('Tidak ada turret lawan yang tersisa.');return;}
+ target.hp=Math.max(0,target.hp-25);
+ log(team.toUpperCase()+' menyerang turret lawan. HP tersisa '+target.hp+'%.');
+ if(target.hp===0)log('Turret lawan berhasil dihancurkan!');
+ update();
+}
+function takeObjective(type){
+ const obj=type==='turtle'?turtle:lord;
+ if(!obj.ready){log(type.toUpperCase()+' belum tersedia.');return;}
+ if(type==='lord'&&state.time<480){
+  log('Lord belum muncul. Tunggu menit ke-8 dalam simulasi ini.');
+  return;
+ }
+ const team=prompt('Tim yang mengambil? Ketik blue atau red','blue');
+ if(!team||!['blue','red'].includes(team.toLowerCase()))return;
+ obj.hp-=50;
+ log(team.toUpperCase()+' menyerang '+type.toUpperCase()+'.');
+ if(obj.hp<=0){
+  obj.ready=false;
+  obj.hp=0;
+  if(type==='turtle'){
+   if(team.toLowerCase()==='blue')state.bg+=300;
+   else state.rg+=300;
+   setTimeout(()=>{
+    obj.ready=true;obj.hp=100;update();
+   },120000);
+  }else{
+   log('Lord berhasil dikalahkan oleh '+team.toUpperCase()+'.');
+  }
+ }
+ update();
 }
 $('start').onclick=start;
 $('pause').onclick=pause;
+$('reset').onclick=reset;
 $('speed').onclick=()=>{
- speed=speed===1?2:speed===2?4:1;
- $('speed').textContent='Kecepatan '+speed+'x';
+ state.speed=state.speed===1?2:state.speed===2?3:1;
+ $('speed').textContent=state.speed+'x SPEED';
+ update();
 };
-$('reset').onclick=()=>{
- pause();
- time=0;blueKills=0;redKills=0;goldBlue=0;goldRed=0;
- buffRespawn=[0,0,0,0];
- positions=heroes.map((h,i)=>({segment:0,p:0,x:routes[i][0][0],y:routes[i][0][1]}));
- positions.forEach((p,i)=>heroElements[i].setAttribute('transform',`translate(${p.x} ${p.y})`));
- towers.forEach(t=>t.hp=100);
- $('log').textContent='Pertandingan di-reset.';
- renderTowers();render();
- log('Map siap dimainkan kembali.');
-};
-init();
-positions.forEach((p,i)=>heroElements[i].setAttribute('transform',`translate(${p.x} ${p.y})`));
+$('killBlue').onclick=()=>kill('blue');
+$('killRed').onclick=()=>kill('red');
+$('fight').onclick=teamFight;
+$('attackTower').onclick=attackTower;
+$('takeTurtle').onclick=()=>takeObjective('turtle');
+$('takeLord').onclick=()=>takeObjective('lord');
+
+makeTowers();makeHeroes();update();
+})();
 </script>
 </body>
 </html>
